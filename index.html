@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Botica Pro | Sistema de Gestión Farmacéutica</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-icon">💊</span>
+          <div>
+            <h1>Botica Pro</h1>
+            <p>Gestión farmacéutica</p>
+          </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+          <button class="nav-link active" data-view="dashboard">📊 Dashboard</button>
+          <button class="nav-link" data-view="productos">🧪 Productos</button>
+          <button class="nav-link" data-view="inventario">📦 Inventario</button>
+          <button class="nav-link" data-view="ventas">🧾 Ventas</button>
+          <button class="nav-link" data-view="alertas">🚨 Alertas</button>
+          <button class="nav-link" data-view="reportes">📈 Reportes</button>
+          <button class="nav-link" data-view="usuarios">👥 Usuarios</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <input id="globalSearch" type="search" placeholder="Buscar medicamento, código o principio activo..." />
+          <div class="user-chip">Admin · Turno mañana</div>
+        </header>
+
+        <section class="view" data-view="dashboard">
+          <h2>Dashboard Principal</h2>
+          <p class="subtitle">Indicadores en tiempo real de inventario, vencimientos y ventas.</p>
+          <div id="kpiGrid" class="kpi-grid"></div>
+          <div class="panel-grid">
+            <article class="panel">
+              <h3>Alertas prioritarias</h3>
+              <ul id="prioridadList" class="list"></ul>
+            </article>
+            <article class="panel">
+              <h3>Productos más vendidos</h3>
+              <ul id="topVendidos" class="list"></ul>
+            </article>
+            <article class="panel">
+              <h3>Productos con menor rotación</h3>
+              <ul id="menorRotacion" class="list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="productos">
+          <h2>Módulo de Productos</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Nombre comercial</th>
+                  <th>Principio activo</th>
+                  <th>Concentración</th>
+                  <th>Lote</th>
+                  <th>Vence</th>
+                  <th>Stock</th>
+                  <th>Tipo</th>
+                </tr>
+              </thead>
+              <tbody id="productosTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="inventario">
+          <h2>Módulo de Inventario</h2>
+          <div class="panel">
+            <h3>Historial de movimientos</h3>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Tipo</th>
+                    <th>Cantidad</th>
+                    <th>Usuario</th>
+                    <th>Lote</th>
+                  </tr>
+                </thead>
+                <tbody id="movimientosTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="ventas">
+          <h2>Módulo de Ventas</h2>
+          <div class="panel-grid two-columns">
+            <article class="panel">
+              <h3>Carrito de venta (demo)</h3>
+              <ul id="carritoList" class="list"></ul>
+              <p id="totalVenta" class="total"></p>
+            </article>
+            <article class="panel">
+              <h3>Resumen diario</h3>
+              <p id="resumenVentas"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="alertas">
+          <h2>Alertas Automáticas</h2>
+          <div id="alertasGrid" class="alert-grid"></div>
+        </section>
+
+        <section class="view hidden" data-view="reportes">
+          <h2>Reportes disponibles</h2>
+          <ul class="report-list">
+            <li>Inventario general</li>
+            <li>Productos vencidos y por vencer (90/60/30)</li>
+            <li>Kardex por producto/lote</li>
+            <li>Ventas diarias, semanales y mensuales</li>
+            <li>Utilidad por producto y período</li>
+            <li>Top vendidos y sin rotación</li>
+            <li>Medicamentos de receta especial</li>
+          </ul>
+        </section>
+
+        <section class="view hidden" data-view="usuarios">
+          <h2>Usuarios y Roles</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Usuario</th>
+                  <th>Rol</th>
+                  <th>Permisos clave</th>
+                </tr>
+              </thead>
+              <tbody id="usuariosTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="productos.js"></script>
+    <script src="inventario.js"></script>
+    <script src="ventas.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
